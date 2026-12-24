@@ -1,0 +1,60 @@
+=== aeroedge_pl_top ===
+
+   Number of wires:                807
+   Number of wire bits:           2567
+   Number of public wires:          88
+   Number of public wire bits:     873
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1479
+     $paramod$7b47584d4238b29c0f2cb92ae6f89cd4dd42d13a\spectral_energy_mon      1
+     $paramod\axis_reg_slice\DATA_WIDTH=s32'00000000000000000000000000100000      1
+     $paramod\biquad_notch_6ch\NUM_CHANNELS=s32'00000000000000000000000000000110      2
+     BUFG                            1
+     CARRY4                         22
+     FDRE                          374
+     FDSE                           38
+     IBUF                           94
+     INV                           397
+     LUT2                           24
+     LUT3                           87
+     LUT4                           55
+     LUT5                          101
+     LUT6                          167
+     MUXF7                          38
+     OBUF                           77
+
+=== design hierarchy ===
+
+   aeroedge_pl_top                   1
+     $paramod$7b47584d4238b29c0f2cb92ae6f89cd4dd42d13a\spectral_energy_mon      1
+     $paramod\axis_reg_slice\DATA_WIDTH=s32'00000000000000000000000000100000      1
+     $paramod\biquad_notch_6ch\NUM_CHANNELS=s32'00000000000000000000000000000110      2
+
+   Number of wires:               2178
+   Number of wire bits:          13476
+   Number of public wires:         288
+   Number of public wire bits:    5218
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6079
+     BUFG                            1
+     CARRY4                        271
+     DSP48E1                        16
+     FDRE                         2474
+     FDSE                           44
+     IBUF                           94
+     INV                           551
+     LUT1                            7
+     LUT2                          753
+     LUT3                          398
+     LUT4                          135
+     LUT5                          145
+     LUT6                         1021
+     MUXF7                          60
+     MUXF8                          10
+     OBUF                           77
+     RAM64M                         22
+

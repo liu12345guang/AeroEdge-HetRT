@@ -1,0 +1,21 @@
+{
+  "ablation_a": {
+    "a0_baseline": {"mode": "BASELINE_MUTEX_HEAP_UNPINNED", "p50_us": 6.1330, "p95_us": 83.6960, "p99_us": 153.6310, "p999_us": 1587.3830, "max_us": 2251.7070, "mean_us": 28.6145},
+    "a1_rt": {"mode": "SCHED_OTHER+PINNED(UNPRIVILEGED)", "p50_us": 2.3050, "p95_us": 25.7000, "p99_us": 39.7570, "p999_us": 428.5550, "max_us": 1334.6480, "mean_us": 5.5694}
+  },
+  "ps_offload": {
+    "b1_1khz_us_per_ms": 2.6165,
+    "b1_8khz_us_per_ms": 3.2651,
+    "b2_offloaded_us_per_ms": 2.4939
+  },
+  "scenarios": [
+    {"name": "B0_Raw_IMU", "roll_rmse_deg": 0.3645, "pitch_rmse_deg": 0.2699, "yaw_rmse_deg": 0.3694, "att_rmse_deg": 0.5832, "pos_rmse_m": 0.0075, "ps_cpu_us_per_frame": 2.6341, "pl_sqnr_db": 0.0000, "pl_cycles_per_frame": 0, "pl_hw_latency_ns": 0.0000, "mag_rejected": 0, "mag_injected": 0, "fault_detected": false, "fault_detect_ms": -1.0000},
+    {"name": "B1_PS_Float64", "roll_rmse_deg": 0.1208, "pitch_rmse_deg": 0.0545, "yaw_rmse_deg": 0.2968, "att_rmse_deg": 0.2924, "pos_rmse_m": 0.0068, "ps_cpu_us_per_frame": 2.6165, "pl_sqnr_db": 0.0000, "pl_cycles_per_frame": 0, "pl_hw_latency_ns": 0.0000, "mag_rejected": 0, "mag_injected": 0, "fault_detected": false, "fault_detect_ms": -1.0000},
+    {"name": "B2_PS_PL_CoSim", "roll_rmse_deg": 0.1208, "pitch_rmse_deg": 0.0545, "yaw_rmse_deg": 0.2968, "att_rmse_deg": 0.2924, "pos_rmse_m": 0.0068, "ps_cpu_us_per_frame": 2.4939, "pl_sqnr_db": 101.2363, "pl_cycles_per_frame": 42, "pl_hw_latency_ns": 420.0000, "mag_rejected": 0, "mag_injected": 0, "fault_detected": false, "fault_detect_ms": -1.0000},
+    {"name": "F1_BladeChipSurge", "roll_rmse_deg": 0.1719, "pitch_rmse_deg": 0.1361, "yaw_rmse_deg": 0.4085, "att_rmse_deg": 0.4339, "pos_rmse_m": 0.0079, "ps_cpu_us_per_frame": 2.9994, "pl_sqnr_db": 0.0000, "pl_cycles_per_frame": 42, "pl_hw_latency_ns": 420.0000, "mag_rejected": 0, "mag_injected": 0, "fault_detected": true, "fault_detect_ms": 112.0000},
+    {"name": "F2_DynamicRpmSweep", "roll_rmse_deg": 0.2363, "pitch_rmse_deg": 0.1150, "yaw_rmse_deg": 0.3986, "att_rmse_deg": 0.4311, "pos_rmse_m": 0.0080, "ps_cpu_us_per_frame": 3.2448, "pl_sqnr_db": 0.0000, "pl_cycles_per_frame": 42, "pl_hw_latency_ns": 420.0000, "mag_rejected": 0, "mag_injected": 0, "fault_detected": false, "fault_detect_ms": -1.0000},
+    {"name": "F3_PacketDropBurst", "roll_rmse_deg": 0.5783, "pitch_rmse_deg": 0.5254, "yaw_rmse_deg": 0.7709, "att_rmse_deg": 1.0228, "pos_rmse_m": 0.0072, "ps_cpu_us_per_frame": 3.2337, "pl_sqnr_db": 0.0000, "pl_cycles_per_frame": 42, "pl_hw_latency_ns": 420.0000, "mag_rejected": 0, "mag_injected": 0, "fault_detected": true, "fault_detect_ms": 15.0000},
+    {"name": "F4_SensorFreeze", "roll_rmse_deg": 0.1859, "pitch_rmse_deg": 0.1379, "yaw_rmse_deg": 0.3595, "att_rmse_deg": 0.3961, "pos_rmse_m": 0.0070, "ps_cpu_us_per_frame": 3.2349, "pl_sqnr_db": 0.0000, "pl_cycles_per_frame": 42, "pl_hw_latency_ns": 420.0000, "mag_rejected": 0, "mag_injected": 0, "fault_detected": true, "fault_detect_ms": 8.0000},
+    {"name": "F5_BiasJumpMagFault", "roll_rmse_deg": 0.9544, "pitch_rmse_deg": 0.8702, "yaw_rmse_deg": 4.7597, "att_rmse_deg": 4.9628, "pos_rmse_m": 0.0071, "ps_cpu_us_per_frame": 3.0574, "pl_sqnr_db": 0.0000, "pl_cycles_per_frame": 42, "pl_hw_latency_ns": 420.0000, "mag_rejected": 201, "mag_injected": 201, "fault_detected": true, "fault_detect_ms": 520.0000}
+  ]
+}

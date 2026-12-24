@@ -1,0 +1,30 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# Verilator & simulation artifacts
+obj_dir/
+*.vcd
+*.fst
+*.fst.hier
+*.ghw
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Benchmark outputs (keep curated figures in docs/figures/ explicitly)
+results/raw/
+*.csv
+
+# IDE / OS / Local sync cache
+.vscode/
+.idea/
+.DS_Store
+*.swp
+.gdrive_sync_state.json

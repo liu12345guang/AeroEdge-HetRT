@@ -1,0 +1,82 @@
+name: AeroEdge-HetRT CI (RTL + C++20 Sanitizers + Docker)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  math-and-rtl:
+    name: Math Proof, Verilator -Wall & Yosys xc7 Synthesis
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install RTL & Python DSP toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            verilator yosys iverilog python3-numpy python3-scipy
+
+      - name: Verify fixed-point SQNR, L1 overflow bounds & ESKF Jacobians
+        run: python3 scripts/verify_math_spec.py
+
+      - name: Run Verilator -Wall (0 warnings) & Yosys Xilinx xc7z010 synthesis
+        run: ./scripts/check_rtl.sh
+
+      - name: Upload Yosys xc7 synthesis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: yosys-xc7-synthesis-report
+          path: results/yosys_xc7_summary.txt
+
+  cpp20-co-sim-and-sanitizers:
+    name: C++20 Release, ASan+UBSan, TSan & Zero-Alloc Proof
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install C++20, Verilator & GTest toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            build-essential cmake ninja-build ccache pkg-config \
+            verilator zlib1g-dev libeigen3-dev libgtest-dev libgmock-dev
+
+      - name: Build & test Release (-O3 -Werror + Zero-Alloc Guard)
+        run: |
+          cmake --preset release
+          cmake --build --preset release -j"$(nproc)"
+          ctest --preset release --output-on-failure
+
+      - name: Build & test ASan + UBSan
+        run: |
+          cmake --preset asan
+          cmake --build --preset asan -j"$(nproc)"
+          ctest --preset asan --output-on-failure
+
+      - name: Build & test ThreadSanitizer (TSan)
+        run: |
+          cmake --preset tsan
+          cmake --build --preset tsan -j"$(nproc)"
+          ctest --preset tsan --output-on-failure
+
+  docker-reproducibility:
+    name: Clean-Room Docker End-to-End Benchmark
+    runs-on: ubuntu-24.04
+    needs: [ math-and-rtl, cpp20-co-sim-and-sanitizers ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build & execute full co-sim benchmark inside clean Docker container
+        run: |
+          docker build -f docker/Dockerfile -t aeroedge-hetrt:ci .
+          docker run --rm aeroedge-hetrt:ci

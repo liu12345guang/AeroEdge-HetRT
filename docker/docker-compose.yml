@@ -1,0 +1,16 @@
+services:
+  aeroedge-hetrt:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: aeroedge-hetrt:dev
+    # Uncomment on a Linux host with RT permissions to enable SCHED_FIFO & mlockall:
+    # cap_add:
+    #   - SYS_NICE
+    #   - IPC_LOCK
+    # ulimits:
+    #   rtprio: 99
+    #   memlock: -1
+    volumes:
+      - ..:/workspace
+    working_dir: /workspace

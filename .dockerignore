@@ -1,0 +1,8 @@
+build/
+.git/
+results/*
+!results/yosys_xc7_v1_baseline.txt
+.gdrive_sync_state.json
+__pycache__/
+*.fst
+*.vcd
